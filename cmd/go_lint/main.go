@@ -6,14 +6,18 @@ import (
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
 	"github.com/vphpersson/go_lint/pkg/analyzer/variadic_append"
+	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/multichecker"
 )
 
+// analyzers are the analyzers the command runs: every one under pkg/analyzer, as the golangci-lint plugins serve them.
+var analyzers = []*analysis.Analyzer{
+	pii_lint.Analyzer,
+	struct_tag.Analyzer,
+	url_concat.Analyzer,
+	variadic_append.Analyzer,
+}
+
 func main() {
-	multichecker.Main(
-		pii_lint.Analyzer,
-		struct_tag.Analyzer,
-		url_concat.Analyzer,
-		variadic_append.Analyzer,
-	)
+	multichecker.Main(analyzers...)
 }
