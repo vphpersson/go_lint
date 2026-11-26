@@ -2,6 +2,7 @@
 package main
 
 import (
+	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
 	"github.com/vphpersson/go_lint/pkg/analyzer/variadic_append"
@@ -10,6 +11,7 @@ import (
 
 func main() {
 	multichecker.Main(
+		pii_lint.Analyzer,
 		struct_tag.Analyzer,
 		url_concat.Analyzer,
 		variadic_append.Analyzer,

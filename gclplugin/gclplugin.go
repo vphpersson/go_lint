@@ -4,6 +4,7 @@ package gclplugin
 
 import (
 	"github.com/golangci/plugin-module-register/register"
+	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
 	"github.com/vphpersson/go_lint/pkg/analyzer/variadic_append"
@@ -11,6 +12,7 @@ import (
 )
 
 func init() {
+	register.Plugin("piilint", newPIIPlugin)
 	register.Plugin("structtaglint", newStructTagPlugin)
 	register.Plugin("urlconcat", newURLConcatPlugin)
 	register.Plugin("variadicappend", newVariadicAppendPlugin)
@@ -29,6 +31,11 @@ func (p *plugin) BuildAnalyzers() ([]*analysis.Analyzer, error) {
 
 func (p *plugin) GetLoadMode() string {
 	return p.loadMode
+}
+
+// newPIIPlugin needs only the syntax: it reads string literals and comments.
+func newPIIPlugin(_ any) (register.LinterPlugin, error) {
+	return &plugin{analyzer: pii_lint.Analyzer, loadMode: register.LoadModeSyntax}, nil
 }
 
 func newStructTagPlugin(_ any) (register.LinterPlugin, error) {
