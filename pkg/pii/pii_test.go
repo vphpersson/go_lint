@@ -1,3 +1,4 @@
+//nolint:piilint // The detector's own cases: what it must find has to look like real data, so it cannot use the values set aside for examples.
 package pii
 
 import (
@@ -42,6 +43,8 @@ func TestFind(t *testing.T) {
 		{name: "image at a pixel density", text: "logo@2x.png icon@3x.webp"},
 		{name: "templates", text: "%s@%s %s@company.se ${USER}@company.se $USER@company.se {{.User}}@company.se"},
 		{name: "SSH addresses", text: "git@github.com:owner/repository.git deploy@host.company.se:22"},
+		{name: "SSH protocol extension names", text: "keepalive@openssh.com hostkeys-00@openssh.com"},
+		{name: "systemd unit instances", text: "netctl@home.service getty@tty1.service serial-getty@ttyS0.service"},
 		{name: "URL user information", text: "postgres://user:password@db.company.se/app ssh://deploy@host.company.se"}, //nolint:gosec // User information to tell from an address, not a credential.
 		{name: "image digest", text: "docker.io/library/alpine@sha256:abc"},
 		{name: "regular expressions and indexed verbs", text: `[\w.]+@company.com \w+@company.com %[1]s@company.se .+@company.se [a-z]+@company.se`},

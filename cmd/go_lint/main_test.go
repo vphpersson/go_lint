@@ -1,3 +1,4 @@
+//nolint:piilint // The fixture holds one finding for each analyzer, piilint's included.
 package main
 
 import (

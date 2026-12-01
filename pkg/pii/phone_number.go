@@ -5,7 +5,7 @@ import "strings"
 // fictionNumberPrefixes are the series PTS reserves for use in fiction, each a hundred numbers sharing all but the last two digits of the national form: 070-1740605–699 (of which 00–04 are not reserved), 031-3900600–699, 040-6280400–499, 08-46500400–499 and 0980-319200–299.
 var fictionNumberPrefixes = []string{"07017406", "03139006", "04062804", "08465004", "09803192"}
 
-// findPhoneNumbers finds Swedish phone numbers. In the international form, +46 or 0046 is followed by the number without its leading zero, in groups separated by spaces or dashes: +46 70 123 45 67, +46 (0)8-123 456 78. In the national form, a mobile number may be written in one piece or in groups, as 0701234567 and 070-123 45 67, while a landline number needs the dash after its area code that sets it apart from other numbers, as 08-123 456 78 and 031-12 34 56.
+// findPhoneNumbers finds Swedish phone numbers. In the international form, +46 or 0046 is followed by the number without its leading zero, in groups separated by spaces or dashes: +46 70 174 06 35, +46 (0)8-465 004 35. In the national form, a mobile number may be written in one piece or in groups, as 0701740635 and 070-174 06 35, while a landline number needs the dash after its area code that sets it apart from other numbers, as 08-465 004 35 and 031-390 06 35.
 func findPhoneNumbers(text string) []*candidate {
 	var candidates []*candidate
 	for start := 0; start < len(text); start++ {

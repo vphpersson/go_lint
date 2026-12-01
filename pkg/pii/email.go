@@ -32,12 +32,19 @@ var fileExtensions = map[string]struct{}{
 	"woff2": {}, "xml": {}, "yaml": {}, "yml": {}, "zst": {},
 }
 
-// machineDomains are domains, with their subdomains, whose addresses name machines and resources rather than people: Google Cloud service accounts, and the IAM database users Cloud SQL makes of them by dropping .gserviceaccount.com; Google Calendar's group, holiday and resource calendars; and the host Gmail puts in its Message-IDs.
+// systemdUnitTypes are the types systemd ends a unit's name with, which are not top-level domains, so that getty@tty1.service and netctl@home.service are units rather than addresses.
+var systemdUnitTypes = map[string]struct{}{
+	"automount": {}, "device": {}, "mount": {}, "path": {}, "scope": {}, "service": {}, "slice": {},
+	"socket": {}, "swap": {}, "target": {}, "timer": {},
+}
+
+// machineDomains are domains, with their subdomains, whose addresses name machines and resources rather than people: Google Cloud service accounts, and the IAM database users Cloud SQL makes of them by dropping .gserviceaccount.com; Google Calendar's group, holiday and resource calendars; the host Gmail puts in its Message-IDs; and OpenSSH's protocol extensions, which RFC 4251 names name@domain, as keepalive@openssh.com.
 var machineDomains = []string{
 	"gserviceaccount.com",
 	"iam",
 	"calendar.google.com",
 	"mail.gmail.com",
+	"openssh.com",
 }
 
 // roleMailboxes are local parts that name a function rather than a person: the no-reply addresses, the mailboxes RFC 2142 gives to network operations, the registry every Swedish authority receives its mail in, and the account SSH remotes log in as.
@@ -181,7 +188,7 @@ func isURLUserinfo(text string, start int) bool {
 	return hasScheme && !strings.ContainsAny(authority, "/?#")
 }
 
-// isDomain reports whether text is a domain name of at least two labels whose top-level domain is made of letters and is not a file name extension.
+// isDomain reports whether text is a domain name of at least two labels whose top-level domain is made of letters and is neither a file name extension nor a systemd unit type.
 func isDomain(text string) bool {
 	if len(text) > 253 {
 		return false
@@ -209,7 +216,8 @@ func isDomain(text string) bool {
 	}
 
 	_, isFileExtension := fileExtensions[strings.ToLower(topLevelDomain)]
-	return !isFileExtension
+	_, isUnitType := systemdUnitTypes[strings.ToLower(topLevelDomain)]
+	return !isFileExtension && !isUnitType
 }
 
 // isReservedDomain reports whether a domain is reserved: under a reserved top-level domain, or one of the example domains or under one.
