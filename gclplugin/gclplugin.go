@@ -4,6 +4,7 @@ package gclplugin
 
 import (
 	"github.com/golangci/plugin-module-register/register"
+	"github.com/vphpersson/go_lint/pkg/analyzer/fuzz_clip"
 	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
@@ -12,6 +13,7 @@ import (
 )
 
 func init() {
+	register.Plugin("fuzzclip", newFuzzClipPlugin)
 	register.Plugin("piilint", newPIIPlugin)
 	register.Plugin("structtaglint", newStructTagPlugin)
 	register.Plugin("urlconcat", newURLConcatPlugin)
@@ -31,6 +33,11 @@ func (p *plugin) BuildAnalyzers() ([]*analysis.Analyzer, error) {
 
 func (p *plugin) GetLoadMode() string {
 	return p.loadMode
+}
+
+// newFuzzClipPlugin asks for type information: testing.F's Fuzz, the len builtin and slices.Clip are recognized by their objects, and an input by the parameter it resolves to.
+func newFuzzClipPlugin(_ any) (register.LinterPlugin, error) {
+	return &plugin{analyzer: fuzz_clip.Analyzer, loadMode: register.LoadModeTypesInfo}, nil
 }
 
 // newPIIPlugin needs only the syntax: it reads string literals and comments.

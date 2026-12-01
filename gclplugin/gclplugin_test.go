@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/golangci/plugin-module-register/register"
+	"github.com/vphpersson/go_lint/pkg/analyzer/fuzz_clip"
 	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
@@ -18,6 +19,7 @@ var pluginTestCases = []struct {
 	analyzer *analysis.Analyzer
 	loadMode string
 }{
+	{name: "fuzzclip", analyzer: fuzz_clip.Analyzer, loadMode: register.LoadModeTypesInfo},
 	{name: "piilint", analyzer: pii_lint.Analyzer, loadMode: register.LoadModeSyntax},
 	{name: "structtaglint", analyzer: struct_tag.Analyzer, loadMode: register.LoadModeSyntax},
 	{name: "urlconcat", analyzer: url_concat.Analyzer, loadMode: register.LoadModeTypesInfo},
