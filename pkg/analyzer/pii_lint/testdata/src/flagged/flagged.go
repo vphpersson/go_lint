@@ -7,6 +7,8 @@ package flagged
 
 const contact = "firstname.lastname@company.se" // want `email address in string literal; use an address at a reserved domain`
 
+const exampleLookalike = "name@example.se" // want `email address in string literal`
+
 var personalNumbers = []string{
 	"18500615-1236", // want `Swedish personal identity number in string literal; use one of Skatteverket's test numbers, whose serial number is 980-999`
 	"185006151236",  // want `Swedish personal identity number in string literal`

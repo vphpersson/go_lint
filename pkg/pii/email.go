@@ -17,6 +17,9 @@ var reservedTopLevelDomains = map[string]struct{}{
 	"test":      {},
 }
 
+// exampleDomains are the domains RFC 2606 reserves for examples. Others named example, such as example.se or example.co.uk, are ordinary domains that anyone may register and receive mail at.
+var exampleDomains = []string{"example.com", "example.net", "example.org"}
+
 // fileExtensions are file name extensions that are not top-level domains, so that logo@2x.png and Title-Group@SITE.mkv are file names rather than addresses.
 var fileExtensions = map[string]struct{}{
 	"aac": {}, "avi": {}, "avif": {}, "bmp": {}, "cjs": {}, "css": {}, "csv": {}, "eot": {}, "flac": {},
@@ -209,24 +212,28 @@ func isDomain(text string) bool {
 	return !isFileExtension
 }
 
-// isReservedDomain reports whether a domain is reserved, or is an example domain under any top-level domain, as example.se.
+// isReservedDomain reports whether a domain is reserved: under a reserved top-level domain, or one of the example domains or under one.
 func isReservedDomain(domain string) bool {
-	labels := strings.Split(strings.ToLower(domain), ".")
-	if _, ok := reservedTopLevelDomains[labels[len(labels)-1]]; ok {
+	domain = strings.ToLower(domain)
+	if _, ok := reservedTopLevelDomains[domain[strings.LastIndexByte(domain, '.')+1:]]; ok {
 		return true
 	}
-	return labels[len(labels)-2] == "example"
+	return isUnder(domain, exampleDomains)
 }
 
-// isMachineDomain reports whether a domain is, or is under, one of the machine domains.
-func isMachineDomain(domain string) bool {
-	domain = strings.ToLower(domain)
-	for _, machineDomain := range machineDomains {
-		if domain == machineDomain || strings.HasSuffix(domain, "."+machineDomain) {
+// isUnder reports whether a lowercase domain is one of the given domains, or a subdomain of one.
+func isUnder(domain string, parents []string) bool {
+	for _, parent := range parents {
+		if domain == parent || strings.HasSuffix(domain, "."+parent) {
 			return true
 		}
 	}
 	return false
+}
+
+// isMachineDomain reports whether a domain is, or is under, one of the machine domains.
+func isMachineDomain(domain string) bool {
+	return isUnder(strings.ToLower(domain), machineDomains)
 }
 
 // isRoleMailbox reports whether a local part, without any +subaddress, names a role mailbox.

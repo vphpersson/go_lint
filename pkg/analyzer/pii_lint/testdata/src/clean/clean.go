@@ -10,7 +10,6 @@ import "fmt"
 var emailAddresses = []string{
 	"name@example.com",
 	"a@mail.example.org",
-	"a@example.se",
 	"a@host.test",
 	"noreply@company.se",
 	"postmaster@company.se",
