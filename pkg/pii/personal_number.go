@@ -9,6 +9,11 @@ var goTimeLayouts = map[string]struct{}{
 	"0102061504": {},
 }
 
+// specimenNumbers are the numbers of the specimen documents Swedish authorities publish, which a test of reading such a document cannot do without: 820821-2384 is Svea Specimen's, of the Polisen specimen passport, whose machine-readable zone carries it as 198208212384.
+var specimenNumbers = map[string]struct{}{
+	"8208212384": {},
+}
+
 // unissuedSerial is the serial number Skatteverket never issues: they run from 001.
 const unissuedSerial = 0
 
@@ -20,7 +25,7 @@ type personalNumberStatus int
 
 const (
 	personalNumberInvalid personalNumberStatus = iota
-	// personalNumberExempt is a valid number that names no one: a test number, an unissued one or a time layout.
+	// personalNumberExempt is a valid number that names no one: a test number, a specimen's, an unissued one or a time layout.
 	personalNumberExempt
 	personalNumberValid
 )
@@ -112,7 +117,8 @@ func classifyPersonalNumber(digits string) (Kind, personalNumberStatus) {
 	}
 
 	_, isTimeLayout := goTimeLayouts[digits]
-	if serial == unissuedSerial || serial >= testSerialStart || isTimeLayout {
+	_, isSpecimen := specimenNumbers[digits]
+	if serial == unissuedSerial || serial >= testSerialStart || isTimeLayout || isSpecimen {
 		return kind, personalNumberExempt
 	}
 	return kind, personalNumberValid

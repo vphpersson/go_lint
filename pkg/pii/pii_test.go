@@ -75,6 +75,8 @@ func TestFind(t *testing.T) {
 		{name: "unknown century", text: "17500615-1236"},
 		{name: "test serial number", text: "18500615-9809"},
 		{name: "unissued serial number", text: "18500615-0006"},
+		{name: "specimen passport number", text: "820821-2384 198208212384 P<SWESPECIMEN<<SVEA<<<198208212384<<22"},
+		{name: "specimen passport number with another serial number", text: "820821-2392", want: []found{{KindPersonalIdentityNumber, "820821-2392"}}},
 		{name: "Go time layouts", text: `t.Format("0601021504") t.Format("200601021504") t.Format("0201061504") t.Format("0102061504")`},
 		{name: "inside a word", text: "SE185006151236 185006151236a"},
 		{name: "part of a longer number", text: "18500615-1236-1 a716-185006151236 18500615.1236 1185006151236"},
