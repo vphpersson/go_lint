@@ -244,9 +244,27 @@ func isMachineDomain(domain string) bool {
 	return isUnder(strings.ToLower(domain), machineDomains)
 }
 
-// isRoleMailbox reports whether a local part, without any +subaddress, names a role mailbox.
+// isRoleMailbox reports whether a local part, without any +subaddress, names a role mailbox, or a no-reply one whatever else it names, as payments-noreply and noreply-dmarc-support do.
 func isRoleMailbox(local string) bool {
-	local, _, _ = strings.Cut(local, "+")
-	_, ok := roleMailboxes[strings.ToLower(local)]
-	return ok
+	local, _, _ = strings.Cut(strings.ToLower(local), "+")
+	if _, ok := roleMailboxes[local]; ok {
+		return true
+	}
+	return isNoReply(local)
+}
+
+// isNoReply reports whether a lowercase local part holds the word noreply or donotreply, or the words no reply or do not reply in a row, among words separated by dashes, dots and underscores.
+func isNoReply(local string) bool {
+	words := strings.FieldsFunc(local, func(r rune) bool { return r == '-' || r == '.' || r == '_' })
+	for index, word := range words {
+		switch {
+		case word == "noreply" || word == "donotreply":
+			return true
+		case word == "reply" && index >= 1 && words[index-1] == "no":
+			return true
+		case word == "reply" && index >= 2 && words[index-1] == "not" && words[index-2] == "do":
+			return true
+		}
+	}
+	return false
 }

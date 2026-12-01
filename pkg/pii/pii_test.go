@@ -21,6 +21,7 @@ func TestFind(t *testing.T) {
 		text string
 		want []found
 	}{
+		{name: "a name that only begins like no-reply", text: "noreplyist@company.se", want: []found{{KindEmailAddress, "noreplyist@company.se"}}},
 		{name: "email address in prose", text: "contact firstname.lastname@company.se today", want: []found{{KindEmailAddress, "firstname.lastname@company.se"}}},
 		{name: "email address in angle brackets", text: "Name <firstname.lastname@company.se>", want: []found{{KindEmailAddress, "firstname.lastname@company.se"}}},
 		{name: "mailto link", text: "mailto:firstname.lastname@company.se?subject=hi", want: []found{{KindEmailAddress, "firstname.lastname@company.se"}}},
@@ -39,6 +40,7 @@ func TestFind(t *testing.T) {
 		}},
 		{name: "reserved top-level domains", text: "a@host.test a@x.invalid a@printer.local a@svc.internal a@router.home.arpa a@app.localhost a@x.example"},
 		{name: "role mailboxes", text: "noreply@company.se no-reply+x@company.se postmaster@company.se git@github.com"},
+		{name: "no-reply mailboxes with more to their names", text: "payments-noreply@company.se noreply-dmarc-support@company.se billing.do-not-reply@company.se no_reply.invoices@company.se"},
 		{name: "package versions and scopes", text: "react@18.3.1 golang.org/x/tools@v0.53.0 @altshiftab/utils pkg@latest user@localhost"},
 		{name: "image at a pixel density", text: "logo@2x.png icon@3x.webp"},
 		{name: "templates", text: "%s@%s %s@company.se ${USER}@company.se $USER@company.se {{.User}}@company.se"},
