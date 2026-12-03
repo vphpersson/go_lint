@@ -7,6 +7,7 @@ import (
 	"github.com/golangci/plugin-module-register/register"
 	"github.com/vphpersson/go_lint/pkg/analyzer/fuzz_clip"
 	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
+	"github.com/vphpersson/go_lint/pkg/analyzer/slog_ecs"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
 	"github.com/vphpersson/go_lint/pkg/analyzer/variadic_append"
@@ -21,6 +22,7 @@ var pluginTestCases = []struct {
 }{
 	{name: "fuzzclip", analyzer: fuzz_clip.Analyzer, loadMode: register.LoadModeTypesInfo},
 	{name: "piilint", analyzer: pii_lint.Analyzer, loadMode: register.LoadModeSyntax},
+	{name: "slogecs", analyzer: slog_ecs.Analyzer, loadMode: register.LoadModeTypesInfo},
 	{name: "structtaglint", analyzer: struct_tag.Analyzer, loadMode: register.LoadModeSyntax},
 	{name: "urlconcat", analyzer: url_concat.Analyzer, loadMode: register.LoadModeTypesInfo},
 	{name: "variadicappend", analyzer: variadic_append.Analyzer, loadMode: register.LoadModeTypesInfo},

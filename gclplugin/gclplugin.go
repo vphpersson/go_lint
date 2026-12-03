@@ -6,6 +6,7 @@ import (
 	"github.com/golangci/plugin-module-register/register"
 	"github.com/vphpersson/go_lint/pkg/analyzer/fuzz_clip"
 	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
+	"github.com/vphpersson/go_lint/pkg/analyzer/slog_ecs"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
 	"github.com/vphpersson/go_lint/pkg/analyzer/variadic_append"
@@ -15,6 +16,7 @@ import (
 func init() {
 	register.Plugin("fuzzclip", newFuzzClipPlugin)
 	register.Plugin("piilint", newPIIPlugin)
+	register.Plugin("slogecs", newSlogECSPlugin)
 	register.Plugin("structtaglint", newStructTagPlugin)
 	register.Plugin("urlconcat", newURLConcatPlugin)
 	register.Plugin("variadicappend", newVariadicAppendPlugin)
@@ -43,6 +45,12 @@ func newFuzzClipPlugin(_ any) (register.LinterPlugin, error) {
 // newPIIPlugin needs only the syntax: it reads string literals and comments.
 func newPIIPlugin(_ any) (register.LinterPlugin, error) {
 	return &plugin{analyzer: pii_lint.Analyzer, loadMode: register.LoadModeSyntax}, nil
+}
+
+// newSlogECSPlugin asks for type information: slog's functions and methods are recognized by their
+// objects, keys are folded constants, and a value's JSON shape is told from its type.
+func newSlogECSPlugin(_ any) (register.LinterPlugin, error) {
+	return &plugin{analyzer: slog_ecs.Analyzer, loadMode: register.LoadModeTypesInfo}, nil
 }
 
 func newStructTagPlugin(_ any) (register.LinterPlugin, error) {

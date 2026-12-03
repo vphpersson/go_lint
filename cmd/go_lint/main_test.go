@@ -62,6 +62,8 @@ func TestAnalyzers(t *testing.T) {
 // fixture is a package with one finding for each analyzer. The address is made up.
 const fixture = `package fixture
 
+import "log/slog"
+
 type user struct {
 	Email string ` + "`" + `json:"omitempty"` + "`" + `
 }
@@ -75,6 +77,10 @@ func endpoint(host string) string {
 func extend(values ...int) []int {
 	return append(values, 1)
 }
+
+func logUser(name string) {
+	slog.Info("Logged in.", "user", name)
+}
 `
 
 const cleanFixture = `package fixture
@@ -85,6 +91,7 @@ const contact = "name@example.com"
 // The messages each analyzer reports for the fixture.
 const (
 	piiMessage            = "email address in string literal"
+	slogECSMessage        = `"user" is an ECS object`
 	structTagMessage      = `json tag name "omitempty" is an option word`
 	urlConcatMessage      = "URL built by string concatenation"
 	variadicAppendMessage = `append to variadic parameter "values"`
@@ -112,7 +119,7 @@ func TestCommand(t *testing.T) {
 			name:       "every analyzer runs by default",
 			source:     fixture,
 			wantStatus: 3,
-			want:       []string{piiMessage, structTagMessage, urlConcatMessage, variadicAppendMessage},
+			want:       []string{piiMessage, slogECSMessage, structTagMessage, urlConcatMessage, variadicAppendMessage},
 		},
 		{
 			name:       "a flag selects one analyzer",
@@ -120,7 +127,7 @@ func TestCommand(t *testing.T) {
 			arguments:  []string{"-piilint"},
 			wantStatus: 3,
 			want:       []string{piiMessage},
-			wantAbsent: []string{structTagMessage, urlConcatMessage, variadicAppendMessage},
+			wantAbsent: []string{slogECSMessage, structTagMessage, urlConcatMessage, variadicAppendMessage},
 		},
 		{
 			name:       "a clean package passes",

@@ -4,6 +4,7 @@ package main
 import (
 	"github.com/vphpersson/go_lint/pkg/analyzer/fuzz_clip"
 	"github.com/vphpersson/go_lint/pkg/analyzer/pii_lint"
+	"github.com/vphpersson/go_lint/pkg/analyzer/slog_ecs"
 	"github.com/vphpersson/go_lint/pkg/analyzer/struct_tag"
 	"github.com/vphpersson/go_lint/pkg/analyzer/url_concat"
 	"github.com/vphpersson/go_lint/pkg/analyzer/variadic_append"
@@ -15,6 +16,7 @@ import (
 var analyzers = []*analysis.Analyzer{
 	fuzz_clip.Analyzer,
 	pii_lint.Analyzer,
+	slog_ecs.Analyzer,
 	struct_tag.Analyzer,
 	url_concat.Analyzer,
 	variadic_append.Analyzer,
